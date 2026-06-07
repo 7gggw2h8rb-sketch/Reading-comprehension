@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IELTS Reading – All Question Types</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f172a; font-family: Georgia, serif; }
+  button { font-family: Georgia, serif; transition: all 0.2s; }
+  button:hover:not(:disabled) { opacity: 0.85; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #1e293b; }
+  ::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState } = React;
+
+const slides = [
+  {
+    id: "cover", type: "cover",
+    title: "IELTS Reading",
+    subtitle: "Mastering All Question Types",
+    tag: "Complete Guide with Practice Exercises",
+  },
+  {
+    id: "overview", type: "overview",
+    title: "What Is IELTS Reading?",
+    points: [
+      { icon: "📄", text: "3 passages, 40 questions, 60 minutes" },
+      { icon: "📈", text: "Tests speed, accuracy & comprehension" },
+      { icon: "🔢", text: "Up to 14 different question types" },
+      { icon: "🎯", text: "Answers must come FROM the passage — never your own knowledge" },
+      { icon: "⚠️", text: "Spelling must be correct — even one mistake = wrong answer" },
+    ],
+    tip: "💡 Key Strategy: Always read the questions FIRST before the passage so you know what to look for.",
+  },
+  {
+    id: "tfng", type: "lesson", number: "01",
+    title: "True / False / Not Given",
+    color: "#4f46e5", accent: "#818cf8",
+    what: "You are given statements and must decide if they AGREE with, CONTRADICT, or are NOT mentioned in the passage.",
+    definitions: [
+      { label: "TRUE", color: "#16a34a", desc: "The statement agrees with the information in the passage." },
+      { label: "FALSE", color: "#dc2626", desc: "The statement contradicts (disagrees with) the information in the passage." },
+      { label: "NOT GIVEN", color: "#d97706", desc: "The information is not found anywhere in the passage — it is neither confirmed nor denied." },
+    ],
+    example: {
+      passage: "The Amazon rainforest produces approximately 20% of the world's oxygen and is home to more than 10% of all species on Earth.",
+      statements: [
+        { s: "The Amazon rainforest generates one-fifth of the planet's oxygen supply.", answer: "TRUE", explain: "20% = one-fifth ✓ — the passage confirms this." },
+        { s: "The Amazon rainforest contains fewer than 5% of Earth's species.", answer: "FALSE", explain: "The passage says more than 10%, so fewer than 5% contradicts it." },
+        { s: "The Amazon rainforest is shrinking due to deforestation.", answer: "NOT GIVEN", explain: "Deforestation is never mentioned in the passage." },
+      ],
+    },
+    tips: [
+      "Underline keywords in each statement before searching.",
+      "FALSE = directly contradicts. NOT GIVEN = simply not there.",
+      "Do NOT use outside knowledge — only the passage counts.",
+      "Statements follow the order of the passage.",
+    ],
+    exercises: [
+      {
+        level: "⭐ Easy",
+        passage: "Coffee is the second most traded commodity in the world after oil. It is grown in over 70 countries, primarily in the equatorial regions of the Americas, Southeast Asia, India, and Africa.",
+        statements: [
+          { s: "Coffee is the most traded commodity in the world.", answer: "FALSE", explain: "The passage says coffee is SECOND after oil — not the most traded." },
+          { s: "Coffee is grown in more than 60 countries.", answer: "TRUE", explain: "'Over 70 countries' means more than 60 ✓" },
+          { s: "Brazil is the world's largest producer of coffee.", answer: "NOT GIVEN", explain: "Brazil is never mentioned in the passage." },
+        ],
+      },
+      {
+        level: "⭐⭐ Medium",
+        passage: "Solar energy is the most abundant renewable energy source available on Earth. However, its large-scale adoption has been slowed by the high initial cost of solar panels and the need for significant land areas.",
+        statements: [
+          { s: "Solar energy is less abundant than wind energy.", answer: "FALSE", explain: "The passage says solar is 'the most abundant' — so it cannot be less than wind." },
+          { s: "The cost of installing solar panels has fallen significantly in recent years.", answer: "NOT GIVEN", explain: "The passage mentions high cost but says nothing about it falling recently." },
+          { s: "Using solar energy on a large scale requires a lot of land.", answer: "TRUE", explain: "'Need for significant land areas' confirms this." },
+        ],
+      },
+      {
+        level: "⭐⭐⭐ Hard",
+        passage: "While some researchers argue that moderate coffee consumption of 3–4 cups daily may reduce the risk of Type 2 diabetes, others caution that excessive intake can elevate blood pressure and disrupt sleep patterns, particularly in individuals with caffeine sensitivity.",
+        statements: [
+          { s: "All researchers agree that coffee is beneficial for preventing diabetes.", answer: "FALSE", explain: "'Some researchers argue' — not all. Others caution against excessive intake." },
+          { s: "Drinking 3–4 cups of coffee per day may lower the risk of Type 2 diabetes.", answer: "TRUE", explain: "The passage directly states this as a possibility." },
+          { s: "Decaffeinated coffee has no effect on blood pressure.", answer: "NOT GIVEN", explain: "Decaffeinated coffee is not mentioned anywhere." },
+          { s: "People sensitive to caffeine may experience sleep problems from too much coffee.", answer: "TRUE", explain: "'Disrupt sleep patterns, particularly in individuals with caffeine sensitivity' ✓" },
+          { s: "Moderate coffee consumption is universally safe for all adults.", answer: "NOT GIVEN", explain: "The passage does not make a universal safety claim for all adults." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "matching_headings", type: "lesson", number: "02",
+    title: "Matching Headings",
+    color: "#0891b2", accent: "#67e8f9",
+    what: "You are given a list of headings (titles) and must match each one to the correct paragraph or section in the passage.",
+    definitions: [
+      { label: "YOUR TASK", color: "#0891b2", desc: "Read each paragraph and find ONE heading from the list that best summarises its MAIN IDEA." },
+      { label: "WATCH OUT", color: "#dc2626", desc: "There are always MORE headings than paragraphs — some headings will not be used." },
+      { label: "KEY SKILL", color: "#16a34a", desc: "You are summarising ideas, NOT matching individual words or details." },
+    ],
+    example: {
+      passage: "Paragraph A: The electric car industry has grown rapidly over the past decade. Sales figures have risen every year, and major manufacturers now dedicate entire production lines to electric vehicles.\n\nParagraph B: Despite the growth in sales, many consumers remain concerned about the limited driving range of electric vehicles and the lack of charging infrastructure in rural areas.",
+      statements: [
+        { s: "i. Consumer worries about electric vehicles → Paragraph B", answer: "Paragraph B", explain: "Paragraph B discusses concerns (worries) about range and charging — a perfect match." },
+        { s: "ii. The rapid rise of the electric car market → Paragraph A", answer: "Paragraph A", explain: "Paragraph A describes fast growth and rising sales — 'rapid rise' fits." },
+        { s: "iii. Government subsidies for green energy → NOT USED", answer: "NOT USED", explain: "Government subsidies are never mentioned in either paragraph." },
+      ],
+    },
+    tips: [
+      "Read the WHOLE paragraph before choosing a heading.",
+      "The heading must match the MAIN idea — not just one detail.",
+      "Cross out headings you have already used.",
+      "If stuck, move on and return — the process of elimination helps.",
+    ],
+    exercises: [
+      {
+        level: "⭐ Easy",
+        passage: "Paragraph A: Water is essential for all known forms of life. The human body is composed of roughly 60% water, and it is needed for digestion, temperature regulation, and the transport of nutrients.\n\nParagraph B: In recent years, many cities around the world have faced serious water shortages due to climate change and population growth. Governments are investing in desalination plants and water recycling technologies.",
+        task: "Match each paragraph to the correct heading below.",
+        statements: [
+          { s: "i. The vital role of water in the human body", answer: "Paragraph A", explain: "Paragraph A focuses on why water is essential for the body." },
+          { s: "ii. Solutions to the global water crisis", answer: "Paragraph B", explain: "Paragraph B discusses problems AND solutions — desalination and recycling." },
+          { s: "iii. The history of water treatment systems", answer: "NOT USED", explain: "History of water treatment is not discussed in either paragraph." },
+        ],
+      },
+      {
+        level: "⭐⭐ Medium",
+        passage: "Paragraph A: The Maya civilisation, which flourished in Mesoamerica from around 2000 BC, developed a highly sophisticated writing system consisting of hieroglyphs. These symbols represented both sounds and meanings.\n\nParagraph B: Archaeologists continue to debate the reasons for the decline of the Maya civilisation around 900 AD. Theories include prolonged drought, warfare between city-states, and political instability.",
+        task: "Match each paragraph to the correct heading.",
+        statements: [
+          { s: "i. Competing theories about a civilisation's collapse", answer: "Paragraph B", explain: "Multiple theories (drought, war, politics) = competing explanations for decline." },
+          { s: "ii. A complex ancient communication system", answer: "Paragraph A", explain: "Hieroglyphs = a writing (communication) system. 'Sophisticated' = complex." },
+          { s: "iii. The agricultural practices of the Maya", answer: "NOT USED", explain: "Agriculture is not mentioned in either paragraph." },
+        ],
+      },
+      {
+        level: "⭐⭐⭐ Hard",
+        passage: "Paragraph A: Plastic pollution in oceans has reached catastrophic levels. Microplastics — tiny fragments less than 5mm — have been found in the deepest ocean trenches and in the tissues of marine animals.\n\nParagraph B: Some marine biologists argue that coral reefs are more resilient than previously thought, having shown signs of recovery in certain protected areas after bleaching events.\n\nParagraph C: International agreements such as the Basel Convention have attempted to regulate the trade and disposal of hazardous waste, including plastics, but enforcement remains inconsistent across nations.",
+        task: "Match each paragraph to the correct heading. There are more headings than paragraphs.",
+        statements: [
+          { s: "i. The widespread reach of plastic contamination", answer: "Paragraph A", explain: "Microplastics found in deepest trenches and animal tissues = widespread contamination." },
+          { s: "ii. Unexpected signs of ocean recovery", answer: "Paragraph B", explain: "Coral reefs recovering despite bleaching = unexpected resilience/recovery." },
+          { s: "iii. The challenges of global waste regulation", answer: "Paragraph C", explain: "International agreements with inconsistent enforcement = challenges in regulation." },
+          { s: "iv. The economic impact of ocean pollution on fishing industries", answer: "NOT USED", explain: "Fishing industry economics are not discussed in any paragraph." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "sentence_completion", type: "lesson", number: "03",
+    title: "Sentence Completion",
+    color: "#7c3aed", accent: "#c4b5fd",
+    what: "You complete a sentence using words taken DIRECTLY from the passage. The answer must be grammatically correct and within the stated word limit.",
+    definitions: [
+      { label: "WORD LIMIT", color: "#dc2626", desc: "Always check: 'NO MORE THAN TWO WORDS', 'ONE WORD ONLY', etc. Never exceed this limit." },
+      { label: "EXACT WORDS", color: "#0891b2", desc: "You must use the exact words from the passage — do NOT paraphrase or change the form." },
+      { label: "IN ORDER", color: "#16a34a", desc: "Answers appear in the same order as the questions — use this to locate them quickly." },
+    ],
+    example: {
+      passage: "The Great Wall of China, originally built to protect against invasions, stretches over 21,000 kilometres and took centuries of labour to complete. It is now one of the most visited tourist attractions in the world.",
+      statements: [
+        { s: "The Great Wall of China was initially constructed for ______.", answer: "protection against invasions", explain: "'originally built to protect against invasions' → purpose = protection against invasions." },
+        { s: "The Wall extends for more than ______ kilometres.", answer: "21,000", explain: "Direct figure from the passage. Number = one word." },
+      ],
+    },
+    tips: [
+      "Identify the TYPE of word needed (noun, verb, number, adjective).",
+      "The grammar of the sentence should guide your answer.",
+      "Answers come in order — scan from where the last answer was found.",
+      "Never change the spelling of words from the passage.",
+    ],
+    exercises: [
+      {
+        level: "⭐ Easy",
+        passage: "Penguins are flightless birds that live primarily in the Southern Hemisphere. They are excellent swimmers and use their wings as flippers to move through water at speeds of up to 25 kilometres per hour.",
+        task: "Complete each sentence using NO MORE THAN TWO WORDS from the passage.",
+        statements: [
+          { s: "Penguins cannot ______ and are found mainly in the Southern Hemisphere.", answer: "fly", explain: "'flightless birds' = cannot fly." },
+          { s: "Penguins use their wings as ______ when swimming.", answer: "flippers", explain: "Direct from the passage: 'use their wings as flippers'." },
+          { s: "In water, penguins can reach speeds of up to ______ kilometres per hour.", answer: "25", explain: "Exact figure from the passage." },
+        ],
+      },
+      {
+        level: "⭐⭐ Medium",
+        passage: "The Mediterranean diet, characterised by high consumption of vegetables, fruits, whole grains, and olive oil, has been associated with a lower risk of heart disease. Studies suggest it may also improve mental health by reducing symptoms of depression.",
+        task: "Complete each sentence using NO MORE THAN THREE WORDS from the passage.",
+        statements: [
+          { s: "The Mediterranean diet includes large amounts of vegetables, fruits, whole grains, and ______.", answer: "olive oil", explain: "Listed directly in the passage as a key component." },
+          { s: "Eating a Mediterranean diet may reduce a person's chance of developing ______.", answer: "heart disease", explain: "'associated with a lower risk of heart disease'." },
+          { s: "Research indicates the diet can help with mental health by lessening ______ of depression.", answer: "symptoms", explain: "'reducing symptoms of depression'." },
+        ],
+      },
+      {
+        level: "⭐⭐⭐ Hard",
+        passage: "The Industrial Revolution, which began in Britain in the late 18th century, fundamentally transformed manufacturing processes by replacing hand tools with steam-powered machinery. This shift not only increased production capacity but also led to the rapid growth of urban centres as workers migrated from rural areas to cities in search of employment. However, the revolution also brought significant social challenges, including child labour, dangerous working conditions, and extreme inequality between factory owners and labourers.",
+        task: "Complete each sentence using NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage.",
+        statements: [
+          { s: "The Industrial Revolution started in Britain during the ______ century.", answer: "late 18th", explain: "'late 18th century' — two words within the limit." },
+          { s: "Steam-powered machinery replaced ______ in manufacturing.", answer: "hand tools", explain: "Direct from: 'replacing hand tools with steam-powered machinery'." },
+          { s: "Workers moved from ______ to cities looking for work.", answer: "rural areas", explain: "'migrated from rural areas to cities in search of employment'." },
+          { s: "One social problem caused by the revolution was the use of ______.", answer: "child labour", explain: "Listed as a significant social challenge in the passage." },
+          { s: "There was great ______ between factory owners and workers.", answer: "inequality", explain: "'extreme inequality between factory owners and labourers'." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "mcq", type: "lesson", number: "04",
+    title: "Multiple Choice Questions",
+    color: "#b45309", accent: "#fbbf24",
+    what: "You choose the correct answer from 3 or 4 options (A, B, C, or D) based on information in the passage. Sometimes you choose TWO answers from a longer list.",
+    definitions: [
+      { label: "TYPE A", color: "#0891b2", desc: "Choose ONE best answer from A, B, C, or D." },
+      { label: "TYPE B", color: "#7c3aed", desc: "Choose TWO correct answers from a list of 5 or more options." },
+      { label: "DISTRACTOR", color: "#dc2626", desc: "Wrong options often use words from the passage but change the meaning — read very carefully." },
+    ],
+    example: {
+      passage: "Mount Everest, located on the border between Nepal and Tibet, is the highest mountain on Earth at 8,849 metres above sea level. The first confirmed ascent was made in 1953 by Edmund Hillary of New Zealand and Tenzing Norgay of Nepal.",
+      statements: [
+        { s: "Where is Mount Everest located?", options: ["A. Between India and China","B. Between Nepal and Tibet","C. In the Himalayas of India","D. On the border of China and Tibet"], answer: "B", explain: "The passage directly states: 'located on the border between Nepal and Tibet'." },
+        { s: "Who first successfully climbed Mount Everest?", options: ["A. Two climbers from Nepal","B. A British mountaineer alone","C. One climber from New Zealand and one from Nepal","D. A team of four climbers"], answer: "C", explain: "Hillary = New Zealand, Norgay = Nepal. Two people, one from each country." },
+      ],
+    },
+    tips: [
+      "Read the question stem carefully before looking at options.",
+      "Eliminate clearly wrong answers first.",
+      "Be careful of options that copy words from the passage but change the meaning.",
+      "Answers appear in order in the passage.",
+    ],
+    exercises: [
+      {
+        level: "⭐ Easy",
+        passage: "The Eiffel Tower was built in Paris, France, and was completed in 1889. It was originally constructed as a temporary structure for the World's Fair but has since become one of the most recognisable landmarks in the world.",
+        statements: [
+          { s: "Why was the Eiffel Tower originally built?", options: ["A. As a permanent national monument","B. As a communications tower","C. For a World's Fair exhibition","D. As a tourist attraction"], answer: "C", explain: "'originally constructed... for the World's Fair' — option C matches exactly." },
+          { s: "What is TRUE about the Eiffel Tower according to the passage?", options: ["A. It was always intended to be permanent.","B. It was built in the 20th century.","C. It was initially planned as a temporary structure.","D. It was built outside of France."], answer: "C", explain: "'originally constructed as a temporary structure' confirms option C." },
+          { s: "In which year was the Eiffel Tower completed?", options: ["A. 1879","B. 1889","C. 1899","D. 1909"], answer: "B", explain: "The passage states 'completed in 1889'." },
+        ],
+      },
+      {
+        level: "⭐⭐ Medium",
+        passage: "Bees play a critical role in ecosystems as pollinators. Without bees, approximately one third of the food crops that humans rely on would fail to reproduce. Despite their importance, bee populations worldwide have been declining due to pesticide use, habitat loss, and disease.",
+        statements: [
+          { s: "What would happen if bees disappeared?", options: ["A. All food crops would fail.","B. About a third of food crops would not reproduce.","C. Humans would develop new farming methods immediately.","D. Only tropical crops would be affected."], answer: "B", explain: "'approximately one third of the food crops... would fail to reproduce' — B is the accurate paraphrase." },
+          { s: "Which of the following is given as a reason for the decline of bee populations? Choose TWO.", options: ["A. Climate change","B. Use of pesticides","C. Increased urbanisation","D. Habitat loss","E. Overharvesting of honey"], answer: "B and D", explain: "The passage lists 'pesticide use' and 'habitat loss' as causes. A, C, and E are not mentioned." },
+        ],
+      },
+      {
+        level: "⭐⭐⭐ Hard",
+        passage: "Artificial intelligence is increasingly being used in medical diagnosis. AI systems trained on vast datasets of medical images can now detect certain cancers with accuracy comparable to, and in some cases exceeding, that of experienced radiologists. However, critics argue that relying too heavily on AI in clinical settings may lead to a reduction in human oversight, potentially resulting in errors that a trained physician might otherwise catch. Furthermore, questions remain about the transparency of AI decision-making processes, which can be difficult to interpret or explain.",
+        statements: [
+          { s: "What does the passage say about AI's ability to detect cancer?", options: ["A. It is less accurate than radiologists in all cases.","B. It can sometimes perform better than experienced radiologists.","C. It is used in all hospitals worldwide.","D. It was only recently invented."], answer: "B", explain: "'in some cases exceeding that of experienced radiologists' directly supports option B." },
+          { s: "What concern do critics raise about AI in medicine?", options: ["A. AI systems are too expensive to implement.","B. AI may replace all medical professionals.","C. Too much reliance on AI could reduce human oversight.","D. AI cannot analyse medical images accurately."], answer: "C", explain: "'relying too heavily on AI... may lead to a reduction in human oversight' = option C." },
+          { s: "Which TWO issues does the passage identify with AI in clinical settings?", options: ["A. Risk of reduced human supervision","B. High financial cost","C. Lack of transparency in decision-making","D. Inability to process large datasets","E. Slow processing speed"], answer: "A and C", explain: "The passage mentions 'reduction in human oversight' (A) and 'transparency of AI decision-making' (C)." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "summary_completion", type: "lesson", number: "05",
+    title: "Summary Completion",
+    color: "#065f46", accent: "#34d399",
+    what: "You complete a summary of part of the passage. Answers are either taken directly from the passage OR chosen from a box of given words.",
+    definitions: [
+      { label: "TYPE 1: FROM PASSAGE", color: "#065f46", desc: "Find and copy exact words from the passage to fill the gaps." },
+      { label: "TYPE 2: FROM A BOX", color: "#0891b2", desc: "Choose the best word from a given list — there are always MORE words than gaps." },
+      { label: "PARAPHRASE ALERT", color: "#dc2626", desc: "The summary uses DIFFERENT words from the passage — you must understand meaning, not just match words." },
+    ],
+    example: {
+      passage: "Sharks have existed for more than 450 million years, making them one of the oldest species on Earth. Despite their fearsome reputation, most shark species are not dangerous to humans. Of the more than 500 species of sharks, only a handful have been known to attack humans.",
+      statements: [
+        { s: "Sharks are among Earth's most ancient creatures, having survived for over (1)______ years. Although widely feared, the majority of the (2)______ known species pose little threat to people.", answer: "1: 450 million   2: 500", explain: "The summary paraphrases the passage: 'oldest' = ancient, '450 million years', 'more than 500 species'." },
+      ],
+    },
+    tips: [
+      "Read the whole summary first to understand the topic.",
+      "Identify the type of word needed for each gap (noun, adjective, number).",
+      "In Type 2, eliminate words that don't fit grammatically.",
+      "The summary follows the ORDER of the passage.",
+    ],
+    exercises: [
+      {
+        level: "⭐ Easy",
+        passage: "The cheetah is the fastest land animal on Earth, capable of reaching speeds of up to 120 kilometres per hour. However, cheetahs can only maintain this speed for short distances, usually no more than 500 metres, before they overheat and must rest.",
+        task: "Complete the summary using NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage.",
+        statements: [
+          { s: "The cheetah holds the record as the world's fastest (1)______. It can run at up to (2)______ km/h, but only for (3)______ or less, after which it needs to cool down.", answer: "1: land animal   2: 120   3: 500 metres", explain: "All answers taken directly from the passage with meaning preserved." },
+        ],
+      },
+      {
+        level: "⭐⭐ Medium",
+        passage: "The Northern Lights, or Aurora Borealis, are a natural light display caused by charged particles from the sun colliding with gases in Earth's atmosphere. The phenomenon is most commonly observed in regions near the Arctic Circle, such as Norway, Iceland, and Canada, particularly during the winter months when nights are longer.",
+        task: "Complete the summary. Choose ONE word from the box for each gap.\n[Box: particles / summer / southern / Arctic / sunlight / gases / tropical]",
+        statements: [
+          { s: "The Northern Lights occur when solar (1)______ interact with (2)______ in the atmosphere. They are best seen near the (3)______ Circle, especially in winter.", answer: "1: particles   2: gases   3: Arctic", explain: "'charged particles from the sun' → solar particles. 'gases in Earth's atmosphere'. 'near the Arctic Circle'." },
+        ],
+      },
+      {
+        level: "⭐⭐⭐ Hard",
+        passage: "Urbanisation — the movement of populations from rural areas to cities — has accelerated significantly in the 21st century. While cities offer greater access to employment, healthcare, and education, the rapid influx of people has also created serious infrastructure challenges. Many cities in developing nations struggle with inadequate housing, traffic congestion, and overburdened public services. Urban planners increasingly advocate for 'smart city' solutions, which use technology and data to improve the efficiency and sustainability of city systems.",
+        task: "Complete the summary using NO MORE THAN TWO WORDS from the passage.",
+        statements: [
+          { s: "The 21st century has seen rapid (1)______ as people move to cities from (2)______ regions. Cities provide better opportunities in areas such as (3)______, healthcare, and education. However, managing the sudden increase in (4)______ has created challenges including housing shortages and (5)______ in developing countries.", answer: "1: urbanisation   2: rural   3: employment   4: people/population   5: traffic congestion", explain: "Each gap requires understanding of the paraphrased summary mapped back to passage language." },
+        ],
+      },
+    ],
+  },
+  {
+    id: "strategies", type: "strategies",
+    title: "Master Strategies for ALL Question Types",
+    strategies: [
+      { icon: "🔎", title: "Skim First, Scan Later", desc: "Skim the passage in 2–3 minutes for gist. Then scan for specific answers when answering questions." },
+      { icon: "✏️", title: "Read Questions Before the Passage", desc: "Knowing what to look for saves time. Underline keywords in each question first." },
+      { icon: "📍", title: "Use Paragraph Letters", desc: "Mark the paragraph where you found each answer. This helps with review and eliminates time-wasting re-reading." },
+      { icon: "🔄", title: "Paraphrase = Your Best Friend", desc: "The passage and questions use DIFFERENT words for the same idea. Always look for synonyms and rephrasing." },
+      { icon: "⏱️", title: "Don't Get Stuck", desc: "Spend no more than 1–1.5 minutes per question. Mark uncertain answers and return at the end." },
+      { icon: "✅", title: "Check Word Limits", desc: "For completion tasks, always re-read the instruction. 'No more than TWO words' means one word is also fine — but three is not." },
+    ],
+  },
+];
+
+function Badge({ text, color }) {
+  return (
+    <span style={{ background: color+"22", color, border:`1px solid ${color}55`, borderRadius:6, padding:"2px 10px", fontSize:13, fontWeight:700, letterSpacing:0.5 }}>
+      {text}
+    </span>
+  );
+}
+
+function ExerciseCard({ ex, questionType }) {
+  const [revealed, setRevealed] = useState({});
+  const [selected, setSelected] = useState({});
+  const toggle = (i) => setRevealed(r => ({...r, [i]: !r[i]}));
+  const selectOption = (qi, opt) => { if(!revealed[qi]) setSelected(s => ({...s, [qi]: opt})); };
+
+  const tfOptions = ["TRUE","FALSE","NOT GIVEN"];
+  const mhOptions = ["Paragraph A","Paragraph B","Paragraph C","NOT USED"];
+
+  return (
+    <div style={{ background:"#1e293b", borderRadius:14, padding:"20px 22px", marginBottom:18, border:"1px solid #334155" }}>
+      <div style={{ marginBottom:12 }}>
+        <span style={{ fontSize:15, fontWeight:800, color:"#fbbf24" }}>{ex.level}</span>
+      </div>
+      <div style={{ background:"#0f172a", borderRadius:10, padding:"14px 16px", marginBottom:14, borderLeft:"4px solid #6366f1" }}>
+        <p style={{ color:"#94a3b8", fontSize:12, fontWeight:700, letterSpacing:1, marginBottom:6 }}>PASSAGE</p>
+        <p style={{ color:"#e2e8f0", fontSize:14, lineHeight:1.7, margin:0, whiteSpace:"pre-line" }}>{ex.passage}</p>
+        {ex.task && <p style={{ color:"#fbbf24", fontSize:13, marginTop:10, marginBottom:0, fontStyle:"italic" }}>{ex.task}</p>}
+      </div>
+
+      {ex.statements.map((st, i) => (
+        <div key={i} style={{ marginBottom:14 }}>
+          <p style={{ color:"#cbd5e1", fontSize:14, lineHeight:1.6, marginBottom:8 }}>
+            <strong style={{ color:"#94a3b8" }}>Q{i+1}:</strong> {st.s}
+          </p>
+
+          {st.options && (
+            <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr", gap:6, marginBottom:8 }}>
+              {st.options.map((opt, oi) => {
+                const letter = opt[0];
+                const isSel = selected[i] === letter;
+                const isRev = revealed[i];
+                const isCorrect = st.answer.includes(letter);
+                let bg="#0f172a", border="#334155", color="#e2e8f0";
+                if(isSel && !isRev){ bg="#1e3a5f"; border="#6366f1"; }
+                if(isRev && isCorrect){ bg="#14532d"; border="#16a34a"; color="#86efac"; }
+                if(isRev && isSel && !isCorrect){ bg="#450a0a"; border="#dc2626"; color="#fca5a5"; }
+                return (
+                  <button key={oi} onClick={() => selectOption(i, letter)}
+                    style={{ background:bg, border:`1px solid ${border}`, borderRadius:8, padding:"8px 12px", color, fontSize:13, cursor:isRev?"default":"pointer", textAlign:"left" }}>
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {!st.options && questionType === "tfng" && (
+            <div style={{ display:"flex", gap:8, marginBottom:8, flexWrap:"wrap" }}>
+              {tfOptions.map(opt => {
+                const isSel = selected[i] === opt;
+                const isRev = revealed[i];
+                const isCorrect = st.answer === opt;
+                let bg="#0f172a", border="#334155", color="#cbd5e1";
+                if(isSel && !isRev){ bg="#1e3a5f"; border="#6366f1"; }
+                if(isRev && isCorrect){ bg="#14532d"; border="#16a34a"; color="#86efac"; }
+                if(isRev && isSel && !isCorrect){ bg="#450a0a"; border="#dc2626"; color="#fca5a5"; }
+                return (
+                  <button key={opt} onClick={() => selectOption(i, opt)}
+                    style={{ background:bg, border:`1px solid ${border}`, borderRadius:8, padding:"7px 14px", color, fontSize:13, fontWeight:700, cursor:isRev?"default":"pointer" }}>
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {!st.options && questionType === "matching_headings" && (
+            <div style={{ display:"flex", gap:8, marginBottom:8, flexWrap:"wrap" }}>
+              {mhOptions.map(opt => {
+                const isSel = selected[i] === opt;
+                const isRev = revealed[i];
+                const isCorrect = st.answer === opt;
+                let bg="#0f172a", border="#334155", color="#cbd5e1";
+                if(isSel && !isRev){ bg="#1e3a5f"; border="#6366f1"; }
+                if(isRev && isCorrect){ bg="#14532d"; border="#16a34a"; color="#86efac"; }
+                if(isRev && isSel && !isCorrect){ bg="#450a0a"; border="#dc2626"; color="#fca5a5"; }
+                return (
+                  <button key={opt} onClick={() => selectOption(i, opt)}
+                    style={{ background:bg, border:`1px solid ${border}`, borderRadius:8, padding:"7px 14px", color, fontSize:13, fontWeight:700, cursor:isRev?"default":"pointer" }}>
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <button onClick={() => toggle(i)}
+            style={{ background:revealed[i]?"#312e81":"#1e293b", border:"1px solid #4338ca", borderRadius:8, padding:"6px 14px", color:"#a5b4fc", fontSize:13, fontWeight:700, cursor:"pointer", marginBottom:6 }}>
+            {revealed[i] ? "Hide Answer" : "Reveal Answer"}
+          </button>
+
+          {revealed[i] && (
+            <div style={{ background:"#0f172a", borderRadius:8, padding:"10px 14px", marginTop:4, border:"1px solid #16a34a" }}>
+              <p style={{ color:"#86efac", fontWeight:800, fontSize:13, marginBottom:4 }}>✅ Answer: {st.answer}</p>
+              <p style={{ color:"#94a3b8", fontSize:13, margin:0 }}>{st.explain}</p>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function LessonSlide({ slide, onNext, onPrev }) {
+  const [tab, setTab] = useState("lesson");
+  return (
+    <div style={{ minHeight:"100vh", background:"#0f172a", color:"#e2e8f0", display:"flex", flexDirection:"column" }}>
+      <div style={{ background:slide.color, padding:"18px 24px", display:"flex", alignItems:"center", justifyContent:"space-between", flexWrap:"wrap", gap:10 }}>
+        <div>
+          <span style={{ color:"rgba(255,255,255,0.6)", fontSize:12, fontWeight:700, letterSpacing:2 }}>QUESTION TYPE {slide.number}</span>
+          <h2 style={{ margin:"4px 0 0", fontSize:22, fontWeight:900 }}>{slide.title}</h2>
+        </div>
+        <div style={{ display:"flex", gap:6, flexWrap:"wrap" }}>
+          {["lesson","examples","exercises"].map(t => (
+            <button key={t} onClick={() => setTab(t)}
+              style={{ background:tab===t?"rgba(255,255,255,0.25)":"rgba(255,255,255,0.08)", border:"none", borderRadius:8, padding:"8px 14px", color:"#fff", fontSize:13, fontWeight:700, cursor:"pointer", textTransform:"capitalize" }}>
+              {t==="exercises"?"🏋️ ":t==="examples"?"📝 ":"📖 "}{t}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ flex:1, overflowY:"auto", padding:"24px" }}>
+        {tab === "lesson" && (
+          <div>
+            <div style={{ background:"#1e293b", borderRadius:14, padding:"18px 22px", marginBottom:18, borderLeft:`5px solid ${slide.color}` }}>
+              <p style={{ color:"#94a3b8", fontSize:11, fontWeight:800, letterSpacing:1.5, marginBottom:8 }}>WHAT IS THIS QUESTION TYPE?</p>
+              <p style={{ fontSize:15, lineHeight:1.7, margin:0 }}>{slide.what}</p>
+            </div>
+            <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(200px, 1fr))", gap:12, marginBottom:18 }}>
+              {slide.definitions.map((d,i) => (
+                <div key={i} style={{ background:"#1e293b", borderRadius:12, padding:"14px 16px", border:`1px solid ${d.color}44` }}>
+                  <Badge text={d.label} color={d.color}/>
+                  <p style={{ color:"#cbd5e1", fontSize:13, lineHeight:1.6, marginTop:10, marginBottom:0 }}>{d.desc}</p>
+                </div>
+              ))}
+            </div>
+            <div style={{ background:"#1e293b", borderRadius:14, padding:"16px 20px" }}>
+              <p style={{ color:"#fbbf24", fontSize:12, fontWeight:800, letterSpacing:1, marginBottom:12 }}>⚡ TOP TIPS</p>
+              {slide.tips.map((t,i) => (
+                <div key={i} style={{ display:"flex", gap:10, marginBottom:10, alignItems:"flex-start" }}>
+                  <span style={{ color:slide.accent, fontWeight:900, minWidth:20 }}>{i+1}.</span>
+                  <p style={{ color:"#cbd5e1", fontSize:14, lineHeight:1.6, margin:0 }}>{t}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === "examples" && (
+          <div>
+            <p style={{ color:"#94a3b8", fontSize:11, fontWeight:800, letterSpacing:1.5, marginBottom:14 }}>WORKED EXAMPLE</p>
+            <div style={{ background:"#0f172a", borderRadius:12, padding:"14px 18px", marginBottom:18, borderLeft:`4px solid ${slide.color}` }}>
+              <p style={{ color:"#94a3b8", fontSize:11, fontWeight:700, marginBottom:6 }}>PASSAGE EXTRACT</p>
+              <p style={{ color:"#e2e8f0", fontSize:14, lineHeight:1.7, margin:0, whiteSpace:"pre-line" }}>{slide.example.passage}</p>
+            </div>
+            {slide.example.statements.map((st,i) => (
+              <div key={i} style={{ background:"#1e293b", borderRadius:12, padding:"14px 18px", marginBottom:12, border:"1px solid #334155" }}>
+                <p style={{ color:"#cbd5e1", fontSize:14, marginBottom:8 }}><strong style={{ color:"#94a3b8" }}>Statement {i+1}:</strong> {st.s}</p>
+                {st.options && st.options.map((o,oi) => <p key={oi} style={{ color:o[0]===st.answer[0]?"#86efac":"#64748b", fontSize:13, margin:"4px 0" }}>{o[0]===st.answer[0]?"✅":"○"} {o}</p>)}
+                <div style={{ background:"#0f172a", borderRadius:8, padding:"10px 14px", marginTop:10 }}>
+                  <span style={{ color:"#86efac", fontWeight:800, fontSize:13 }}>Answer: {st.answer} </span>
+                  <span style={{ color:"#94a3b8", fontSize:13 }}>— {st.explain}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {tab === "exercises" && (
+          <div>
+            <p style={{ color:"#94a3b8", fontSize:11, fontWeight:800, letterSpacing:1.5, marginBottom:6 }}>PRACTICE EXERCISES</p>
+            <p style={{ color:"#64748b", fontSize:13, marginBottom:18 }}>Questions progress from easier to more challenging. Select your answer then reveal to check.</p>
+            {slide.exercises.map((ex,i) => <ExerciseCard key={i} ex={ex} questionType={slide.id}/>)}
+          </div>
+        )}
+      </div>
+
+      <div style={{ background:"#1e293b", padding:"14px 24px", display:"flex", justifyContent:"space-between", borderTop:"1px solid #334155" }}>
+        <button onClick={onPrev} style={{ background:"#334155", border:"none", borderRadius:10, padding:"10px 20px", color:"#e2e8f0", fontSize:14, fontWeight:700, cursor:"pointer" }}>← Previous</button>
+        <button onClick={onNext} style={{ background:slide.color, border:"none", borderRadius:10, padding:"10px 20px", color:"#fff", fontSize:14, fontWeight:700, cursor:"pointer" }}>Next →</button>
+      </div>
+    </div>
+  );
+}
+
+function CoverSlide({ onNext }) {
+  return (
+    <div style={{ minHeight:"100vh", background:"linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#0f172a 100%)", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", padding:40, textAlign:"center" }}>
+      <div style={{ background:"rgba(99,102,241,0.15)", border:"1px solid rgba(99,102,241,0.4)", borderRadius:12, padding:"8px 20px", marginBottom:24, display:"inline-block" }}>
+        <span style={{ color:"#a5b4fc", fontSize:13, fontWeight:700, letterSpacing:2 }}>Complete Guide with Practice Exercises</span>
+      </div>
+      <h1 style={{ fontSize:"clamp(36px,8vw,72px)", fontWeight:900, color:"#fff", margin:"0 0 12px", lineHeight:1.1, letterSpacing:-2 }}>IELTS Reading</h1>
+      <p style={{ fontSize:"clamp(16px,3vw,24px)", color:"#818cf8", marginBottom:40, fontWeight:400 }}>Mastering All Question Types</p>
+      <div style={{ display:"flex", gap:12, flexWrap:"wrap", justifyContent:"center", marginBottom:44 }}>
+        {["True/False/Not Given","Matching Headings","Sentence Completion","Multiple Choice","Summary Completion"].map((t,i) => (
+          <span key={i} style={{ background:"rgba(99,102,241,0.2)", border:"1px solid rgba(99,102,241,0.35)", borderRadius:30, padding:"8px 16px", color:"#c7d2fe", fontSize:13, fontWeight:600 }}>{t}</span>
+        ))}
+      </div>
+      <button onClick={onNext} style={{ background:"#6366f1", border:"none", borderRadius:14, padding:"16px 40px", color:"#fff", fontSize:18, fontWeight:800, cursor:"pointer" }}>
+        Start Lesson →
+      </button>
+    </div>
+  );
+}
+
+function OverviewSlide({ slide, onNext, onPrev }) {
+  return (
+    <div style={{ minHeight:"100vh", background:"#0f172a", color:"#e2e8f0", display:"flex", flexDirection:"column" }}>
+      <div style={{ background:"#1e1b4b", padding:"20px 24px" }}>
+        <p style={{ color:"#818cf8", fontSize:11, fontWeight:700, letterSpacing:2, margin:"0 0 4px" }}>INTRODUCTION</p>
+        <h2 style={{ margin:0, fontSize:26, fontWeight:900 }}>{slide.title}</h2>
+      </div>
+      <div style={{ flex:1, padding:"24px", display:"flex", flexDirection:"column", gap:12 }}>
+        {slide.points.map((p,i) => (
+          <div key={i} style={{ background:"#1e293b", borderRadius:12, padding:"14px 18px", display:"flex", alignItems:"center", gap:14, border:"1px solid #334155" }}>
+            <span style={{ fontSize:26 }}>{p.icon}</span>
+            <p style={{ margin:0, fontSize:14, color:"#cbd5e1", lineHeight:1.5 }}>{p.text}</p>
+          </div>
+        ))}
+        <div style={{ background:"#312e81", borderRadius:12, padding:"14px 18px", border:"1px solid #6366f1" }}>
+          <p style={{ margin:0, fontSize:14, color:"#e0e7ff", lineHeight:1.6 }}>{slide.tip}</p>
+        </div>
+      </div>
+      <div style={{ background:"#1e293b", padding:"14px 24px", display:"flex", justifyContent:"space-between", borderTop:"1px solid #334155" }}>
+        <button onClick={onPrev} style={{ background:"#334155", border:"none", borderRadius:10, padding:"10px 20px", color:"#e2e8f0", fontSize:14, fontWeight:700, cursor:"pointer" }}>← Previous</button>
+        <button onClick={onNext} style={{ background:"#6366f1", border:"none", borderRadius:10, padding:"10px 20px", color:"#fff", fontSize:14, fontWeight:700, cursor:"pointer" }}>Next →</button>
+      </div>
+    </div>
+  );
+}
+
+function StrategiesSlide({ slide, onPrev }) {
+  return (
+    <div style={{ minHeight:"100vh", background:"#0f172a", color:"#e2e8f0", display:"flex", flexDirection:"column" }}>
+      <div style={{ background:"#134e4a", padding:"20px 24px" }}>
+        <p style={{ color:"#5eead4", fontSize:11, fontWeight:700, letterSpacing:2, margin:"0 0 4px" }}>FINAL SECTION</p>
+        <h2 style={{ margin:0, fontSize:26, fontWeight:900 }}>{slide.title}</h2>
+      </div>
+      <div style={{ flex:1, padding:"24px", display:"grid", gridTemplateColumns:"repeat(auto-fit, minmax(240px, 1fr))", gap:14 }}>
+        {slide.strategies.map((s,i) => (
+          <div key={i} style={{ background:"#1e293b", borderRadius:14, padding:"18px 20px", border:"1px solid #334155" }}>
+            <span style={{ fontSize:28 }}>{s.icon}</span>
+            <h3 style={{ color:"#34d399", fontSize:15, fontWeight:800, margin:"10px 0 8px" }}>{s.title}</h3>
+            <p style={{ color:"#94a3b8", fontSize:13, lineHeight:1.6, margin:0 }}>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div style={{ background:"#1e293b", padding:"14px 24px", display:"flex", justifyContent:"space-between", alignItems:"center", borderTop:"1px solid #334155" }}>
+        <button onClick={onPrev} style={{ background:"#334155", border:"none", borderRadius:10, padding:"10px 20px", color:"#e2e8f0", fontSize:14, fontWeight:700, cursor:"pointer" }}>← Previous</button>
+        <span style={{ color:"#64748b", fontSize:14 }}>🎉 End of Presentation</span>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [current, setCurrent] = useState(0);
+  const next = () => setCurrent(c => Math.min(c+1, slides.length-1));
+  const prev = () => setCurrent(c => Math.max(c-1, 0));
+  const slide = slides[current];
+  const progress = (current / (slides.length-1)) * 100;
+
+  return (
+    <div style={{ position:"relative" }}>
+      <div style={{ position:"fixed", top:0, left:0, right:0, height:3, background:"#1e293b", zIndex:999 }}>
+        <div style={{ height:"100%", background:"#6366f1", width:`${progress}%`, transition:"width 0.4s ease" }}/>
+      </div>
+      <div style={{ position:"fixed", bottom:70, left:"50%", transform:"translateX(-50%)", display:"flex", gap:6, zIndex:999 }}>
+        {slides.map((_,i) => (
+          <button key={i} onClick={() => setCurrent(i)}
+            style={{ width:i===current?24:8, height:8, borderRadius:4, background:i===current?"#6366f1":"#334155", border:"none", cursor:"pointer", transition:"all 0.3s", padding:0 }}/>
+        ))}
+      </div>
+      {slide.type==="cover" && <CoverSlide onNext={next}/>}
+      {slide.type==="overview" && <OverviewSlide slide={slide} onNext={next} onPrev={prev}/>}
+      {slide.type==="lesson" && <LessonSlide slide={slide} onNext={next} onPrev={prev}/>}
+      {slide.type==="strategies" && <StrategiesSlide slide={slide} onPrev={prev}/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
